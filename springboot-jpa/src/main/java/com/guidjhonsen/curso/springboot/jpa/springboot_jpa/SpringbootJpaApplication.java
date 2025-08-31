@@ -27,6 +27,12 @@ public class SpringbootJpaApplication implements CommandLineRunner {
 		persons.stream().forEach(person -> {
 			System.out.println(person.getName() + " - " + person.getLastName() + " - " + person.getProgrammingLanguage());
 		});
+
+
+		List<Object[]> personValues = personRepository.obtenerPersonData();
+		personValues.stream().forEach(person -> {
+			System.out.println(person[0] + " - " + person[1]);
+		});
 	}
 
 }
