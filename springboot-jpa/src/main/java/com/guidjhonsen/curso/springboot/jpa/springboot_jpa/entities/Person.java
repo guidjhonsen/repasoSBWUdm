@@ -17,7 +17,7 @@ public class Person {
     private String name;
     private String LastName;
     @Column(name = "programming_language")
-    private String ProgrammingLanguage;
+    private String programmingLanguage;
     private int age;
 
     public Person() {
@@ -28,7 +28,7 @@ public class Person {
         this.name = name;
         this.age = age;
         this.LastName = lastName;
-        this.ProgrammingLanguage = programmingLanguage;
+        this.programmingLanguage = programmingLanguage;
     }
 
     public Long getId() {
@@ -61,16 +61,16 @@ public class Person {
         LastName = lastName;
     }
     public String getProgrammingLanguage() {
-        return ProgrammingLanguage;
+        return programmingLanguage;
     }
     public void setProgrammingLanguage(String programmingLanguage) {
-        ProgrammingLanguage = programmingLanguage;
+        this.programmingLanguage = programmingLanguage;
     }
 
     @Override
     public String toString() {
         return "[id=" + id + ", name=" + name + ", LastName=" + LastName + ", ProgrammingLanguage="
-                + ProgrammingLanguage + ", age=" + age + "]";
+                + programmingLanguage + ", age=" + age + "]";
     }
 
     
