@@ -22,7 +22,15 @@ public class SpringbootJpaApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		findOne();
+		///findOne();
+		/// 
+		create();
+	}
+
+	public void create(){
+		Person person = new Person(null, "Guido", 35, "Paco", "Java");
+		personRepository.save(person);
+		System.out.println("Persona creada con id: " + person.getId());
 	}
 
 	public void findOne(){
