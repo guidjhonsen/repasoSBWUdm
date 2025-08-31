@@ -1,6 +1,8 @@
 package com.guidjhonsen.curso.springboot.jpa.springboot_jpa;
 
+import java.lang.foreign.Linker.Option;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -20,6 +22,26 @@ public class SpringbootJpaApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
+		findOne();
+	}
+
+	public void findOne(){
+		//Person person = null;
+		//Optional<Person> optionalPerson = personRepository.findById(1L);
+		//if(optionalPerson.isPresent()){
+		//	person = optionalPerson.get();
+		//}
+		////Person person = personRepository.findById(1L).orElseThrow(null);
+		//System.out.println(person.getName() + " - " + person.getLastName() + " - " + person.getProgrammingLanguage());
+
+		personRepository.findById(1L).ifPresent(person -> {
+			System.out.println(person.getName() + " - " + person.getLastName() + " - " + person.getProgrammingLanguage());
+		});
+		
+	}
+
+
+	public void list(){
 		//List<Person> persons = (List<Person>) personRepository.findAll();
 
 		List<Person> persons = (List<Person>) personRepository.buscarByProgrammingLanguage("Java", "Andres");
