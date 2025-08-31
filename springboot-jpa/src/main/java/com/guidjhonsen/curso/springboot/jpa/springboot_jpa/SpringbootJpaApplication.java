@@ -34,7 +34,20 @@ public class SpringbootJpaApplication implements CommandLineRunner {
 		////Person person = personRepository.findById(1L).orElseThrow(null);
 		//System.out.println(person.getName() + " - " + person.getLastName() + " - " + person.getProgrammingLanguage());
 
-		personRepository.findById(1L).ifPresent(person -> {
+		/*personRepository.findOne(1L).ifPresent(person -> {
+			System.out.println(person.getName() + " - " + person.getLastName() + " - " + person.getProgrammingLanguage());
+		});*/
+		
+		/*personRepository.findOneName("Pepe").ifPresent(person -> {
+			System.out.println(person.getName() + " - " + person.getLastName() + " - " + person.getProgrammingLanguage());
+		});
+		*/
+
+		/*personRepository.findOneLikeName("Pe").ifPresent(person -> {
+			System.out.println(person.getName() + " - " + person.getLastName() + " - " + person.getProgrammingLanguage());
+		});*/
+
+		personRepository.findByNameContaining("Pe").ifPresent(person -> {
 			System.out.println(person.getName() + " - " + person.getLastName() + " - " + person.getProgrammingLanguage());
 		});
 		
